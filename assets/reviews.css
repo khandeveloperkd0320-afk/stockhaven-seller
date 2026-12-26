@@ -1,0 +1,133 @@
+/* Reviews: badges on the shop screens, and the reviews page (reviews.html). Works in light and dark mode. */
+:root{--c:#5B3DF5;--ink:#12101f;--mute:#6b6880;--line:#ebe8f5;--bg:#f6f5fb;--surf:#fff;--gold:#F5A623}
+body.dark{--bg:#0f0d1a;--ink:#f2f0fa;--mute:#a7a3bd;--line:#2c2842;--surf:#1a1830}
+*{box-sizing:border-box}
+body[data-page="reviews"]{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+[hidden]{display:none!important}
+.rv-top{position:sticky;top:0;z-index:5;background:var(--surf);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.rv-top b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-back{color:var(--c);font-weight:700;text-decoration:none;font-size:14px;flex:none}
+.rv-wrap{max-width:640px;margin:0 auto;padding:16px}
+.rv-card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.rv-h2{font-size:18px;margin:0 0 6px}
+.rv-summary{display:flex;gap:18px;align-items:center;margin-top:8px}
+.rv-big{width:118px;flex:none;text-align:center}
+.rv-big .avg{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1px}
+.rv-stars{color:var(--gold);letter-spacing:1px;font-size:15px}
+.rv-big .rv-stars{margin-top:6px}
+.rv-bars{flex:1;display:flex;flex-direction:column;gap:6px}
+.rv-bar{display:grid;grid-template-columns:14px 1fr 34px;gap:8px;align-items:center;background:none;border:0;padding:2px 0;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.rv-bar.on .track{outline:2px solid var(--c);outline-offset:2px}
+.rv-bar .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.rv-bar .fill{display:block;height:100%;background:var(--c);border-radius:4px}
+.rv-bar .n{text-align:right;color:var(--mute)}
+.rv-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.rv-chips::-webkit-scrollbar{display:none}
+.rv-chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.rv-chip small{color:var(--mute);font-weight:700}
+.rv-chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.rv-chip.on small{color:#fff}
+.rv-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 6px}
+.rv-tools select{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit;font-size:13px}
+.rv-review{border-top:1px solid var(--line);padding:14px 0}
+.rv-review:first-child{border-top:0}
+.rv-head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.rv-avatar{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.rv-text{font-size:15px;line-height:1.55;margin:8px 0;white-space:pre-wrap}
+.rv-helpful{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rv-vote{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.rv-vote.on{background:var(--c);border-color:var(--c);color:#fff}
+.rv-muted{color:var(--mute)}
+.rv-small{font-size:12px}
+.rv-empty{color:var(--mute);text-align:center;padding:18px 0;margin:0}
+.rv-error{color:#c00;font-size:13px;min-height:18px;margin:4px 0}
+.rv-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);text-decoration:none;margin-top:4px;flex-wrap:wrap}
+.rv-badge .rv-stars{font-size:12px}
+.rv-badge b{font-weight:800}
+.rv-badge.rv-none{color:var(--mute)}
+.rv-btn{display:inline-block;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(120deg,var(--c),#8a6dff);cursor:pointer;text-decoration:none;margin-top:10px}
+.rv-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:14px;font-weight:700}
+.rv-field input,.rv-field textarea{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;font-weight:400}
+.rv-picker{display:flex;gap:6px}
+.rv-picker button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surf);font-size:22px;color:var(--mute);cursor:pointer}
+.rv-picker button.on{color:var(--gold);border-color:var(--gold)}
+.rv-storehead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rv-logo{width:56px;height:56px;border-radius:14px;background:var(--c) center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
+
+/* Product rating chip on cards: small gold pill with stars, average and count */
+.rv-badge{background:#fff7e6;border-radius:99px;padding:3px 9px;margin-top:6px;font-size:12.5px;gap:4px}
+.rv-badge .rv-stars,.rv-badge>.rv-stars{color:var(--gold);font-size:13px}
+.rv-badge.rv-none{background:none;padding:0}
+.rv-link{color:var(--c);font-weight:700;margin-left:6px}
+
+/* Store rating card on the store page (Design 1, soft): average, total reviews, link to all reviews */
+.rv-store-card{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(26,23,51,.06);text-decoration:none;color:var(--ink);margin:8px 0 4px}
+.rv-store-avg{display:flex;flex-direction:column;align-items:center;width:104px;flex:none;border-right:1px solid var(--line);padding-right:12px}
+.rv-store-avg>b{font-size:40px;font-weight:800;line-height:1;letter-spacing:-1px}
+.rv-store-avg .rv-stars{font-size:14px;margin:6px 0 4px}
+.rv-store-avg .rv-muted{font-size:12px}
+.rv-store-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rv-store-info>b{font-size:16px}
+.rv-store-info .rv-muted{font-size:13px}
+.rv-store-card.rv-none .rv-store-avg{border-right:0}
+
+/* ---- Design v3: livelier store card, avatars, and the rating pop-up ---- */
+.rv-store-card{background:linear-gradient(135deg,#4a2bd6 0%,#7b5cff 55%,#ff6b4a 100%);color:#fff;border:0;border-radius:24px;box-shadow:0 10px 24px rgba(91,61,245,.25);padding:18px}
+.rv-store-card .rv-store-avg{border-right-color:rgba(255,255,255,.3)}
+.rv-store-card .rv-stars{color:#ffd27a}
+.rv-store-card .rv-muted,.rv-store-card .rv-store-info .rv-muted{color:rgba(255,255,255,.92)}
+.rv-store-card .rv-link{background:#fff;color:#4a2bd6;border-radius:99px;padding:7px 13px;align-self:flex-start;margin-top:4px;margin-left:0}
+.rv-store-card.rv-none{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.rv-avatar{background:linear-gradient(135deg,var(--c),#FF6B4A);width:40px;height:40px}
+.rv-review{padding:16px 0}
+.rv-text{font-size:15px}
+.rv-sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;border:0;padding:18px 18px 24px;max-height:85vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+.rv-sheet .rv-picker button{width:48px;height:48px;font-size:28px}
+
+/* ---- Rating sheet: gradient header, star badge, score pill, soft fields, gradient button ---- */
+body:has(.rv-sheet:not([hidden]))::before{content:"";position:fixed;inset:0;z-index:40;background:rgba(14,8,40,.6);backdrop-filter:blur(6px);animation:rvFade .3s ease both}
+@keyframes rvFade{from{opacity:0}to{opacity:1}}
+@keyframes rvUp{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rvPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.rv-sheet{position:fixed;left:12px;right:12px;bottom:12px;top:auto;z-index:50;max-width:440px;margin:0 auto;padding:0 0 22px;border:0;border-radius:28px;background:#fff;color:#17133a;overflow:hidden;max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(14,8,40,.45);animation:rvUp .45s cubic-bezier(.2,.8,.2,1) both;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.rv-hero{background:linear-gradient(135deg,#4a2bd6 0%,#7b5cff 55%,#b26bff 100%);height:132px;display:flex;align-items:center;justify-content:center;position:relative}
+.rv-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.rv-orb{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(20,8,70,.35);animation:rvPop .6s cubic-bezier(.3,1.4,.5,1) .15s both}
+.rv-orb-star{font-size:44px;line-height:1;color:#ffd27a;text-shadow:0 4px 12px rgba(0,0,0,.25)}
+.rv-sheet .rv-h2{font-size:22px;font-weight:800;letter-spacing:-.4px;color:#17133a;margin:18px 22px 2px}
+.rv-sheet .rv-center{text-align:center}
+.rv-sheet>p.rv-muted{font-size:14px;font-weight:500;margin:0 22px 6px;color:#5a5578}
+.rv-form{padding:6px 22px 0}
+.rv-field{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;font-size:14px;font-weight:700;color:#17133a}
+.rv-field label,.rv-lbl{display:flex;align-items:center;gap:8px;font-weight:700;color:#17133a;font-size:14px}
+.rv-ico{width:18px;height:18px;fill:none;stroke:#5B3DF5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv-tag{font-style:normal;font-size:11px;font-weight:700;color:#5B3DF5;background:#ece8ff;border-radius:99px;padding:2px 8px}
+.rv-tag.rv-opt{color:#5a5578;background:#f1effb}
+.rv-field input{border:1.5px solid #e4dff8;background:#faf9ff;border-radius:16px;padding:13px 14px;font:inherit;font-size:15px;color:#17133a;transition:border-color .2s,box-shadow .2s}
+.rv-field input:focus,.rv-field textarea:focus{outline:none;border-color:#5B3DF5;box-shadow:0 0 0 4px rgba(91,61,245,.14);background:#fff}
+.rv-stars-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv-picker{display:flex;gap:4px}
+.rv-picker button{width:44px;height:44px;border:0;background:none;padding:0;font-size:36px;line-height:1;color:#d7d1ee;cursor:pointer;transition:transform .15s,color .15s;filter:drop-shadow(0 2px 4px rgba(23,19,58,.08))}
+.rv-picker button:hover{transform:scale(1.12)}
+.rv-picker button.on{color:#FFB400;filter:drop-shadow(0 6px 10px rgba(255,180,0,.45));animation:rvPop .35s cubic-bezier(.3,1.4,.5,1)}
+.rv-score{flex:none;background:#ece8ff;color:#4a2bd6;font-weight:800;font-size:15px;border-radius:99px;padding:8px 14px;min-width:72px;text-align:center}
+/* Rating sheet: keep the five stars and the score on one line on small phones */
+.rv-sheet .rv-picker{gap:2px;flex-wrap:nowrap}
+.rv-sheet .rv-picker button{width:34px;height:40px;font-size:28px}
+.rv-sheet .rv-score{min-width:64px;padding:8px 10px;font-size:14px}
+.rv-area{position:relative}
+.rv-area textarea{width:100%;border:1.5px solid #e4dff8;background:#faf9ff;border-radius:18px;padding:13px 14px 28px;font:inherit;font-size:15px;color:#17133a;resize:vertical;min-height:112px;transition:border-color .2s,box-shadow .2s}
+.rv-count{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:600;color:#7a7596}
+.rv-sheet .rv-error{color:#c0392b;font-weight:700;font-size:13px;margin:12px 0 0;min-height:0}
+.rv-sheet .rv-btn{display:block;width:calc(100% - 44px);margin:18px 22px 0;text-align:center;border:0;border-radius:18px;padding:16px;font:inherit;font-size:16px;font-weight:800;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#4a2bd6,#a24bff);box-shadow:0 14px 28px rgba(91,61,245,.38);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.rv-sheet .rv-btn:hover{transform:translateY(-2px);box-shadow:0 18px 32px rgba(91,61,245,.45)}
+.rv-sheet .rv-btn:active{transform:translateY(1px)}
+body.dark .rv-sheet{background:#1a1833;color:#f2f0fa;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+body.dark .rv-sheet .rv-h2,body.dark .rv-field,body.dark .rv-field label,body.dark .rv-lbl{color:#f2f0fa}
+body.dark .rv-sheet>p.rv-muted{color:#a7a3bd}
+body.dark .rv-field input,body.dark .rv-area textarea{background:#241f45;border-color:#3a3566;color:#f2f0fa}
+body.dark .rv-field input:focus,body.dark .rv-area textarea:focus{background:#2b2656}
+body.dark .rv-score{background:#2b2656;color:#cbbfff}
+body.dark .rv-count{color:#a7a3bd}
+body.dark .rv-tag{background:#2b2656}
+body.dark .rv-tag.rv-opt{background:#241f45;color:#a7a3bd}
