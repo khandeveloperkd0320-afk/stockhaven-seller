@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews · Stockhaven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/reviews.css?v=20261225c">
+</head>
+<body data-page="reviews">
+<header class="rv-top">
+  <a class="rv-back" href="index.html">← Stockhaven</a>
+  <b id="rvTitle">Reviews</b>
+</header>
+<main class="rv-wrap">
+  <section class="rv-card" id="rvRate" hidden></section>
+  <section class="rv-card" id="rvSummary"><p class="rv-empty">Loading reviews…</p></section>
+  <div class="rv-chips" id="rvChips"></div>
+  <div class="rv-tools">
+    <span class="rv-muted rv-small" id="rvShowing"></span>
+    <select id="rvSort" aria-label="Sort reviews">
+      <option value="helpful">Most relevant</option>
+      <option value="recent">Most recent</option>
+    </select>
+  </div>
+  <p class="rv-error" id="rvNote" aria-live="polite"></p>
+  <section id="rvList"></section>
+</main>
+<script src="assets/reviews.js?v=20261225d"></script>
+</body>
+</html>

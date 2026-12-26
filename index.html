@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Stockhaven: a mobile-first marketplace where merchants create a store, add products with discounts, and go live with a subscription or commission plan.">
+<title>Stockhaven</title>
+<link rel="icon" type="image/png" href="assets/logo-clean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=20261225c">
+<style id="social-styles">
+.soc-section{margin-top:18px}
+.soc-title{font-size:15px;font-weight:700;margin:0 0 8px;color:#12101f}
+.soc-item{margin-bottom:14px;padding:12px;border:1px solid #ebe8f5;border-radius:18px;background:#fff}
+.soc-pick{display:flex;align-items:center;gap:10px;width:100%;border:2px solid #3b3857;border-radius:14px;background:#fcfbff;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;color:#12101f;cursor:pointer;text-align:left;box-sizing:border-box}
+.soc-pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.soc-pick .soc-caret{margin-left:auto;font-style:normal;color:#6b6880;font-size:12px}
+.soc-muted{color:#6b6880}
+.soc-user{display:flex;align-items:center;width:100%;margin-top:10px;border:2px solid #3b3857;border-radius:14px;background:#fcfbff;box-sizing:border-box;overflow:hidden}
+.soc-user input{flex:1;min-width:0;width:auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:12px 14px 12px 4px!important;margin:0!important;font-size:15px}
+.soc-base{font-size:13px;color:#6b6880;white-space:nowrap;padding-left:14px}
+.soc-foot{display:flex;justify-content:flex-end;margin-top:6px}
+.soc-del{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#b42323;font:inherit;font-size:14px;font-weight:700;padding:6px 4px;cursor:pointer}
+.soc-menu{margin-top:8px;border:1px solid #ebe8f5;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(18,16,31,.12);overflow:hidden}
+.soc-opt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:14px 16px;font:inherit;font-size:15px;color:#12101f;text-align:left;cursor:pointer;border-bottom:1px solid #f1eefc;border-radius:0}
+.soc-opt:last-child{border-bottom:0}
+.soc-opt:active{background:#f6f5fb}
+.soc-ic{width:22px;height:22px;flex:0 0 auto;display:block}
+.soc-add{background:none;border:0;color:#2563eb;font:inherit;font-size:15px;font-weight:700;padding:8px 2px;cursor:pointer}
+.soc-add:disabled{opacity:.4;cursor:default}
+.social-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.soc-link{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 6px 14px rgba(18,16,31,.12);text-decoration:none}
+.soc-link .soc-ic{width:24px;height:24px}
+</style>
+<style id="viewer-styles">
+.img-viewer{position:fixed;inset:0;z-index:300;background:rgba(18,16,31,.8);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .28s ease}
+.img-viewer.show{opacity:1}
+.img-viewer.hidden{display:none!important}
+.iv-box{position:relative;max-width:100vw;max-height:100vh;background:#0f0d1c;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:scale(.92);transition:transform .32s cubic-bezier(.22,.7,.2,1),width .35s cubic-bezier(.22,.7,.2,1),height .35s cubic-bezier(.22,.7,.2,1)}
+.img-viewer.show .iv-box{transform:scale(1)}
+.iv-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s ease}
+.iv-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#12101f;font-size:26px;line-height:40px;text-align:center;padding:0;cursor:pointer;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.iv-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#12101f;font-size:24px;line-height:38px;text-align:center;padding:0;cursor:pointer;z-index:2}
+.iv-prev{left:10px}
+.iv-next{right:10px}
+.iv-count{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:700;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+</style>
+<link rel="stylesheet" href="assets/reviews.css?v=20261225c">
+<link rel="apple-touch-icon" href="assets/icon-s.png">
+<style>
+  #nxSplash{position:fixed;inset:0;z-index:999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s ease}
+  #nxSplash.lift{transform:translateY(-100%);opacity:0}
+  #nxSplash img{width:min(78vw,560px);height:auto;opacity:0;transform:scale(.94);animation:nxLogoIn .8s ease-out forwards}
+  @keyframes nxLogoIn{to{opacity:1;transform:scale(1)}}
+  #nxSplash .nxLoader{margin-top:28px;width:34px;height:34px;border:3px solid #e6e4f2;border-top-color:#5B3DF5;border-radius:50%;animation:nxSpin .9s linear infinite}
+  @keyframes nxSpin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="nxSplash" aria-label="Loading Stockhaven"><img src="assets/splash-logo.png" alt="Stockhaven"><div class="nxLoader" role="status"></div></div>
+<script>
+(function(){
+  var splash=document.getElementById('nxSplash');
+  var shownAt=Date.now(), done=false;
+  function lift(){
+    if(done)return; done=true;
+    var wait=Math.max(0,1200-(Date.now()-shownAt));
+    setTimeout(function(){
+      splash.classList.add('lift');
+      setTimeout(function(){splash.remove()},950);
+    },wait);
+  }
+  window.nxAppReady=lift;
+  setTimeout(lift,8000); // never leave the splash stuck if the store list is slow
+})();
+</script>
+
+<div class="top">
+  <div class="logo"><img class="brand-img" src="assets/logo-clean.png" alt="Stockhaven"></div>
+  <div class="grow"></div>
+  <div class="modeTgl hidden" id="modeSeg">
+    <span>Merchant</span>
+    <button type="button" class="switch" id="mSwitch" onclick="toggleMode()" aria-label="Merchant mode"><i></i></button><button type="button" class="bell" id="bellBtn" onclick="openNotifs()" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b class="dot" id="bellDot"></b></button>
+  </div>
+  <button class="btn g sm hidden" id="prodTop" onclick="openProducts()">Products</button>
+  <button class="btn sm" id="loginTop" onclick="show('auth')">Log in</button>
+  
+</div>
+
+<main>
+
+<!-- HOME -->
+<section id="v-home">
+  <div class="hero">
+    <h1>Shop from local businesses.</h1>
+    <p>Salons, cafes, freelancers, fashion and more, all in one place.</p>
+    <div class="seg" style="display:inline-flex;margin-bottom:10px"><button id="tgS" onclick="setSearch('stores')">Stores</button><button id="tgV" class="on" onclick="setSearch('services')">Services</button></div><div class="search"><input id="q" name="product-search" autocomplete="off" placeholder="Search services" oninput="renderStores()"></div>
+  </div>
+  <h2 class="sec" id="listHead">Services</h2>
+  <div id="catBrowse"></div>
+  
+  <div class="grid" id="storeGrid"></div>
+</section>
+
+<!-- DEALS -->
+<section id="v-deals" class="hidden">
+  <h2 class="sec" style="margin-top:4px">Deals</h2>
+  <p class="muted">Discounted products from every store.</p>
+  <div class="search" style="margin:12px 0 4px"><input id="dq" name="deal-search" autocomplete="off" placeholder="Search deals and stores" oninput="renderDeals()"></div>
+  <div class="catrow" id="discRow"></div>
+  
+  <div class="grid" id="dealGrid"></div>
+</section>
+
+<!-- AUTH -->
+<section id="v-auth" class="hidden">
+  <div class="card" style="max-width:520px;margin:6px auto"><img src="assets/logo-clean.png" alt="Stockhaven" style="height:58px;width:auto;max-width:70%;display:block;margin:4px auto 16px;object-fit:contain">
+    <div class="seg" style="margin-bottom:14px;display:inline-flex">
+      <button id="aLogin" class="on" onclick="authMode='login';renderAuth()">Log in</button>
+      <button id="aSign" onclick="authMode='signup';renderAuth()">Create account</button>
+    </div>
+    <div id="signFields" class="hidden">
+      <label>Your name</label><input id="fName">
+      <label>Mobile number</label><input id="fMobile" type="tel">
+      <label>Email</label><input id="fEmail" type="email">
+      
+      
+      
+      
+      
+    </div>
+    <div id="loginFields">
+      <label>Email or mobile</label><input id="lUser" type="text" name="login-id" autocomplete="username">
+    </div>
+    <label>Password</label>
+    <div class="pw"><input id="fPass" autocomplete="current-password" type="password"><button type="button" onclick="eye('fPass',this)"></button></div>
+    <div id="confWrap" class="hidden"><label>Confirm password</label>
+      <div class="pw"><input id="fPass2" type="password"><button type="button" onclick="eye('fPass2',this)"></button></div></div>
+    <div id="signExtra" class="hidden">
+      
+      
+      <label class="check"><input type="checkbox" id="fAgree"><span>I agree to the <a href="#" class="lnkpill" onclick="openLegal('terms');return false" style="font-weight:700">Stockhaven terms</a>, <a href="#" class="lnkpill" onclick="openLegal('seller');return false" style="font-weight:700">seller agreement</a>, and <a href="#" class="lnkpill" onclick="openLegal('privacy');return false" style="font-weight:700">privacy policy</a>.</span></label>
+      <div class="agree">By creating an account you confirm that you are 18 or older, that the details you give are accurate, and that you are responsible for the orders you accept. Please read the Stockhaven terms, seller agreement and privacy policy before you continue.</div>
+    </div>
+    <button class="btn p w" id="authBtn" onclick="authSubmit()">Log in</button>
+  </div>
+</section>
+
+<!-- DASHBOARD (after sign up) -->
+<section id="v-dash" class="hidden">
+  <div class="card"><h2 id="dashHi"></h2><p class="muted" id="dashMsg"></p><div id="dashAct" style="margin-top:14px"></div></div>
+  <div class="card"><h2>Your account</h2><p class="muted">Your email and mobile number are used to log in. You can create your store anytime.</p></div>
+</section>
+
+<!-- CREATE STORE -->
+<section id="v-create" class="hidden">
+  <div class="card">
+    <h2>Create your store</h2>
+    <p class="muted">A few details now. You can edit everything later.</p>
+    <label>Shop name</label><input id="cShop">
+    <label>Store categories <span class="muted">(choose 1 to 5)</span></label>
+    <input id="catSearch" name="category-search" autocomplete="off" placeholder="Search categories" oninput="renderCats()">
+    <div class="cats" id="catList"></div>
+    <div id="catPicked"></div>
+    <div id="otherBox" class="hidden"><label>Type your category</label><input id="catOther"></div>
+    <label>Store location <span class="muted">(optional, leave empty for online services)</span></label><input id="cLoc" placeholder="City or area">
+    <div class="soc-section">
+      <div class="soc-title">Social profiles <span class="muted">(optional)</span></div>
+      <div id="cSocialList"></div>
+      <button type="button" class="soc-add" data-soc-act="add" data-k="c">Add social profile</button>
+    </div>
+    <label>Store color <span class="muted">(optional, default purple)</span></label><div class="swatches" id="cSw"></div><label>Background image <span class="muted">(optional)</span></label><input type="file" accept="image/*" id="cBg">
+    <label>Logo <span class="muted">(optional)</span></label><input type="file" accept="image/*" id="cLogo">
+    <button class="btn p w" onclick="createStore()">Create store</button>
+  </div>
+</section>
+
+<!-- PREVIEW (after creating store) -->
+<section id="v-preview" class="hidden">
+  <div class="bannerimg" id="prBanner"><div class="bannerlogo" id="prLogo"></div></div>
+  <div style="margin:34px 0 0"><h2 id="prName" style="margin:0;font-size:22px;letter-spacing:-.5px"></h2><p class="muted" id="prMeta" style="margin:2px 0 0"></p></div>
+  <div class="card" style="margin-top:14px">
+    <h2>How your store looks</h2>
+    <p class="muted">Pick a color now, or change it later from your profile.</p>
+    <div class="swatches" id="prSw"></div>
+  </div>
+  <div class="card">
+    <h2>Next step</h2>
+    <p class="muted">Add your products one by one, or upload a CSV file with many at once.</p>
+    <button class="btn p w" onclick="backTo=null;nav('add')">Add products</button>
+    <button class="btn g w" onclick="skipProducts()">Skip for now</button>
+    <button class="btn g w" onclick="nav('create')">Edit store details</button>
+  </div>
+</section>
+
+<!-- GO LIVE PROMPT (after skipping products) -->
+<section id="v-golive" class="hidden">
+  <div class="card" style="text-align:center;padding:26px 20px">
+    <h2 id="glName" style="margin:0 0 8px">Your store</h2>
+    <p class="muted" style="margin:0 0 18px">Your store is ready, but it is not live yet. Make it live so customers can find and order from you. You can add products any time.</p>
+    <button class="btn p w" onclick="makeStoreLive()">Make store live</button>
+    <button class="btn g w nb" style="margin-top:8px" onclick="nav('profile')">Not now</button>
+  </div>
+</section>
+
+<!-- ACCOUNT (login details) -->
+<section id="v-account" class="hidden">
+  <div class="card">
+    <h2>Your account</h2>
+    <p class="muted">Update the details you used to create your account.</p>
+    <label>Full name</label><input id="accName">
+    <label>Email</label><input id="accEmail" type="email">
+    <label>Mobile number</label><input id="accMobile" type="tel">
+    <button class="btn p w" onclick="saveAccount()">Save details</button>
+  </div>
+  <div class="card">
+    <h2>Password</h2>
+    <p class="muted">Change it with your current password, or get a reset link sent to your email.</p>
+    <label>Current password</label><div class="pw"><input id="accOld" type="password"><button type="button" onclick="eye('accOld',this)"></button></div>
+    <label>New password</label><div class="pw"><input id="accNew" type="password"><button type="button" onclick="eye('accNew',this)"></button></div>
+    <label>Confirm new password</label><div class="pw"><input id="accNew2" type="password"><button type="button" onclick="eye('accNew2',this)"></button></div>
+    <button class="btn p w" onclick="changePass()">Change password</button>
+    <div class="card" style="margin-top:18px"><b>Delete account</b><p class="muted" style="margin:6px 0 10px">Your account and store are hidden at once. Log in again within 30 days to restore them. After 30 days your personal details are deleted.</p><button class="btn w" style="background:#c00;color:#fff" onclick="deleteAccount()">Delete my account</button></div>
+    <button class="btn g w" onclick="sendReset()">Email me a reset link</button>
+    <div id="resetBox" class="agree hidden" style="margin-top:12px"></div>
+    
+  </div>
+</section>
+
+<!-- CHECKOUT (combined per store) -->
+<section id="v-checkout" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn g sm nb" onclick="nav('home')">← Shop more</button><span class="status" id="ckProgress"></span></div>
+  <h2 class="sec" style="margin:12px 0">Checkout</h2>
+  <div id="ckBody"></div>
+</section>
+
+<!-- PAYMENT (one store at a time) -->
+<section id="v-pay" class="hidden">
+  <button class="btn g sm nb" onclick="nav('checkout')">← Back to checkout</button>
+  <div id="pyBody" style="margin-top:12px"></div>
+</section>
+
+<!-- STORE PAGE (customer view of one store) -->
+<section id="v-store" class="hidden">
+  <button class="btn g sm nb" onclick="nav('home')">← Back</button>
+  <div class="bannerimg" id="stBanner" style="margin-top:12px"><div class="bannerlogo" id="stLogo"></div></div>
+  <div id="stStatus" style="margin:30px 0 0"></div><div style="margin:8px 0 0"><h2 id="stName" style="margin:0;font-size:22px;letter-spacing:-.5px"></h2><p class="muted" id="stMeta" style="margin:2px 0 0"></p><div id="stRating" style="margin-top:4px"></div><div id="stSocial" class="social-row"></div><div id="stHours" style="margin-top:12px"></div></div>
+  <h2 class="sec">Products</h2>
+  
+  <div class="grid" id="stProducts"></div>
+</section>
+
+<!-- PROFILE / STORE (store settings only) -->
+<section id="v-profile" class="hidden">
+  <div class="bannerimg" id="pBanner"><div class="bannerlogo" id="pLogo"></div></div>
+  <div style="margin:34px 0 0"><h2 id="pName" style="margin:0;font-size:22px;letter-spacing:-.5px"></h2><p class="muted" id="pMeta" style="margin:2px 0 0"></p></div>
+  <div class="livebar" id="liveBar" style="margin-top:14px"></div>
+  <div class="card"><h2>Plan</h2><div id="planCard"></div></div>
+  <div class="card rv-card hidden" id="rvCard">
+    <div class="rv-top">
+      <div class="rv-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><h2 class="rv-title">Your details are under review</h2><p class="rv-sub">Please wait up to 1 hour while we review your details and make your store live.</p></div>
+    </div>
+    <div class="rv-steps">
+      <div class="rv-step done"><span>&#10003;</span>Payment received</div>
+      <div class="rv-step now"><span></span>Reviewing your details</div>
+      <div class="rv-step"><span></span>Store goes live</div>
+    </div>
+    <p class="rv-note muted" id="rvRef"></p>
+    <p class="rv-note muted">Store details are locked until your store is approved. You can still add and edit your services and products.</p>
+  </div>
+  <div class="card" id="cardDetails"><h2 id="secDetails">Store details</h2><p class="muted">Change your store name and category here.</p><label>Store name</label><input id="esName"><label>Categories <span class="muted" id="esCatHint"></span></label><input id="esCatSearch" placeholder="Search categories" oninput="renderEditCats()"><div class="cats" id="esCatList"></div><div id="esCatPicked"></div><div id="esOtherBox" class="hidden"><label>Type your category</label><input id="esOther"></div><label>Location <span class="muted">(optional, leave empty for online services)</span></label><input id="esLoc" placeholder="City or area"><div class="soc-section">
+      <div class="soc-title">Social profiles <span class="muted">(optional)</span></div>
+      <div id="eSocialList"></div>
+      <button type="button" class="soc-add" data-soc-act="add" data-k="e">Add social profile</button>
+    </div>
+    <div id="codBox"></div><div id="hoursBox"></div><button class="btn p w" onclick="saveStoreDetails()">Save store details</button></div>
+  <div class="card" id="cardLook"><h2 id="secLook">Edit store</h2><p class="muted">Background, logo and color of your store page.</p><div class="two" style="margin-top:12px"><label class="btn g sm" style="text-align:center;display:block;cursor:pointer">Change background<input type="file" accept="image/*" hidden id="eBg"></label><label class="btn g sm" style="text-align:center;display:block;cursor:pointer">Upload logo<input type="file" accept="image/*" hidden id="eLogo"></label></div><label>Store color</label><div class="swatches" id="swatches"></div></div>
+  <div class="card" id="cardDelivery"><h2 id="secDelivery">How customers get their order</h2><p class="muted">Choose the options customers can pick at checkout. Restaurants usually offer delivery and pickup. Freelancers can offer online delivery, a call, or a visit.</p><div id="fulfilBox"></div><button class="btn p w" onclick="saveFulfil()">Save options</button></div>
+  <button class="btn g w hidden" id="shareBtn" onclick="shareStore()">Share store link</button>
+  <button class="btn p w" id="goLiveBtn" onclick="nav('live')">Go live</button>
+</section>
+
+<!-- PRODUCTS (all services and products added) -->
+<section id="v-products" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="btn g sm nb" onclick="backTo=null;nav('profile')">← Store</button><span class="status" id="prodCount"></span></div>
+  <h2 class="sec" style="margin:12px 0 4px">Edit products</h2>
+  <p class="muted">Everything you have added. Tap Edit to change a product, Delete to remove it, or Select to remove several at once.</p>
+  <div class="card" style="margin-top:12px">
+    <div class="search" style="background:var(--bg)"><input id="pSearch" placeholder="Search by name" oninput="renderProducts()" style="background:#fff"></div>
+    <div class="two" style="margin-top:12px"><button class="btn p" onclick="backTo='products';nav('addProduct')">+ Add product</button><label class="btn g" style="text-align:center;cursor:pointer">Upload CSV and images<input type="file" accept=".csv,image/*" multiple hidden onchange="csvUpload(event)"></label></div>
+    <a id="tpl" download="nexora-products-template.csv" class="lnkpill" style="margin-top:10px;font-size:14px">Download CSV template</a>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g sm" onclick="selectAllProds()">Select all</button><button class="btn g sm" onclick="selIdx=new Set();renderProducts()">Clear</button><button class="btn g sm" style="color:#c00" onclick="deleteSelected()">Delete selected</button></div>
+    <div class="grid" id="pProducts" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- TRACK ORDER (anyone, by order code) -->
+<section id="v-track" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn g sm nb" onclick="nav('home')">← Home</button><span class="status">Track</span></div>
+  <h2 class="sec" style="margin:12px 0 2px">Track your order</h2>
+  <p class="muted">Enter the order code you got after placing your order, like NX-AB12.</p>
+  <div class="card" style="margin-top:12px"><label>Order code</label><div style="display:flex;gap:8px"><input id="trCode" placeholder="NX-XXXX" style="text-transform:uppercase"><button class="btn p" onclick="trackOrder()">Check</button></div></div>
+  <div id="trackBody"></div>
+</section>
+
+<!-- LEGAL PAGES (terms, seller agreement, privacy) -->
+<section id="v-legal" class="hidden"><div id="legalBody"></div></section>
+
+<!-- MERCHANT DASHBOARD -->
+<section id="v-dashboard" class="hidden"><div id="dashPage"></div></section>
+
+<!-- ORDERS PAGE and ORDER DETAIL -->
+<section id="v-myorders" class="hidden"><div id="myOrdersPage"></div></section>
+<section id="v-orders" class="hidden"><div id="ordersPage"></div></section>
+<section id="v-orderDetail" class="hidden"><div id="orderDetailBody"></div></section>
+
+<!-- ADD PRODUCTS (batch) -->
+<section id="v-add" class="hidden">
+  <button class="btn g sm hidden nb" id="addBack" style="margin-bottom:10px" onclick="editIdx=null;clearForm();openProducts()">← Edit products</button>
+  <div class="card">
+    <h2>Add products</h2>
+    <p class="muted">Add one at a time, or several at once with a CSV file.</p><div class="seg" style="display:inline-flex;margin:12px 0 4px"><button id="amOne" class="on" onclick="addMode='one';renderAddMode()">One by one</button><button id="amCsv" onclick="addMode='csv';renderAddMode()">Multiple / CSV</button></div><div id="csvBox" class="hidden" style="margin-top:12px"><p class="muted" style="margin:0 0 10px">Download the template, fill it in Excel or Sheets, save as CSV, then upload. Add as many products as you need.</p><a id="tplAdd" download="nexora-products-template.csv" class="btn g sm" style="display:inline-block;text-decoration:none;margin-bottom:12px">Download template</a><label class="btn p w" style="text-align:center;cursor:pointer;display:block">Upload CSV and images<input type="file" accept=".csv,image/*" multiple hidden onchange="csvUpload(event)"></label></div><div id="oneBox">
+    <div class="two">
+      <div><label>Product name</label><input id="aName" oninput="renderSubs()"></div>
+      <div><label>Price (PKR)</label><input id="aPrice" type="number" min="0"></div>
+    </div>
+    <div class="two">
+      <div style="grid-column:1/-1"><label>Product code <span class="muted">(optional)</span></label><input id="aCode"></div>
+      <div style="grid-column:1/-1"><label>Subcategory <span class="muted">(optional)</span></label><input id="aSub" placeholder="Search or type your own" autocomplete="off" oninput="renderSubs()"><div class="subchips" id="subList"></div><div class="muted" id="subHint" style="font-size:12px;margin-top:8px"></div></div>
+    </div>
+    <label>Description <span class="muted">(optional)</span></label><textarea id="aDesc" rows="3" placeholder="What the service or product includes"></textarea>
+    <label>Product images <span class="muted">(optional, up to 4 per service)</span></label>
+    <input type="file" accept="image/*" multiple id="aImgs" onchange="previewImgs(event)">
+    <div class="thumbs" id="aThumbs"></div>
+    <div id="imgProgress" class="hidden" style="margin-top:10px"><div class="muted" id="imgProgressTxt" style="font-size:13px"></div><div style="height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px"><div id="imgProgressBar" style="height:100%;width:0;background:var(--c);transition:width .3s"></div></div></div>
+    <label>Variants <span class="muted">(optional: size, flavor, plate, etc.)</span></label><div id="varList"></div><div class="two"><input id="vName" placeholder="e.g. Large or Full plate"><input id="vPrice" type="number" min="0" placeholder="Price (PKR)"></div><button type="button" class="btn g sm" style="margin-top:8px" onclick="addVariant()">+ Add variant</button><label class="check"><input type="checkbox" id="aDisc" onchange="document.getElementById('discBox').classList.toggle('hidden',!this.checked)">Add a discount</label>
+    <div id="discBox" class="hidden">
+      <div class="two"><div><label>Discount %</label><input id="aPct" type="number" min="1" max="90"></div><div><label>Expires on</label><input id="aExp" type="date"><label class="check" style="margin-top:8px"><input type="checkbox" id="aNoExp" style="width:auto">No expiry date</label></div></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <button class="btn g" onclick="queueProduct()">Add to list</button>
+      <button class="btn g" id="saveOneBtn" onclick="saveOne()">Save product</button><button class="btn p" id="confirmBtn" onclick="confirmAdd()">Confirm list</button></div>
+    </div>
+  </div>
+  <div class="card"><h2>Queue</h2><div id="qList" class="muted">Nothing queued yet.</div></div>
+</section>
+
+<!-- LIVE / PLANS -->
+<section id="v-live" class="hidden">
+  <div class="card">
+    <h2 id="liveTitle">Go live</h2>
+    <p class="muted">Choose how you pay Stockhaven. You can change this later.</p>
+    <div class="opts">
+      <div class="opt" id="typeSub" onclick="planType='sub';renderLive()"><b>Subscription</b><small>Fixed monthly or yearly fee. Customers pay you.</small></div>
+      <div class="opt" id="typeComm" onclick="planType='comm';renderLive()"><b>Commission</b><small>5% per sale. Pick how money flows.</small></div>
+    </div>
+  </div>
+  <div id="subPanel" class="hidden">
+    <div class="seg" style="display:inline-flex;margin:0 0 12px">
+      <button id="perM" class="on" onclick="period='monthly';renderLive()">Monthly</button>
+      <button id="perY" onclick="period='yearly';renderLive()">Yearly</button>
+    </div>
+    <div class="hscroll" id="planScroll"></div>
+  </div>
+  <div id="commPanel" class="hidden">
+    <div class="hscroll">
+      <div class="plan"><h3>Stockhaven collects, pays you</h3><div class="pr" style="font-size:17px;letter-spacing:0">We collect, keep 5%, pay you</div><ul><li>Customer pays us in full</li><li>We pay you weekly</li><li>Dashboard shows every payout</li></ul><button class="btn" onclick="chooseComm('B')">Choose</button></div>
+      <div class="plan b"><h3>You collect, pay Stockhaven</h3><div class="pr" style="font-size:17px;letter-spacing:0">Seller pays Stockhaven 5%</div><ul><li>Customer pays you directly</li><li>You pay our 5% on schedule</li><li>New orders pause if unpaid</li></ul><button class="btn" onclick="chooseComm('A')">Choose</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="cartBar" onclick="openCart()"><span id="cartTxt"></span><span id="cartOrders" style="margin-left:auto;margin-right:12px;font-size:12px;opacity:.85"></span><b>Checkout →</b></div>
+<div id="drawerBg" onclick="toggleDrawer(false)"></div>
+<aside id="drawer"><div class="dhead"><img class="drawer-logo" src="assets/logo-clean.png" alt="Stockhaven">Menu</div>
+<button type="button" id="dProf" onclick="drawerGo('account')">Profile</button>
+<button type="button" id="dStore" onclick="drawerGo('store')">My store</button>
+<button type="button" id="dDash" class="hidden lnk" onclick="drawerGo('dashboard')">Dashboard</button>
+<button type="button" id="dAdd" class="hidden lnk" onclick="drawerGo('addProd')">Add product</button>
+<button type="button" id="dEdit" class="hidden lnk" onclick="drawerGo('editProds')">Edit products</button>
+<button type="button" id="navOrders" class="hidden lnk" onclick="drawerGo('orders')">Orders</button>
+<button type="button" id="dMy" class="hidden lnk" onclick="drawerGo('myOrders')">My orders</button>
+<button type="button" id="navPay" class="hidden lnk" onclick="drawerGo('payments')">Payment details</button>
+<button type="button" id="dTrack" class="lnk" onclick="drawerGo('track')">Track my order</button>
+<button type="button" id="dNotifs" onclick="drawerGo('notifs')">Notifications</button>
+<button type="button" id="dHelp" onclick="drawerGo('help')">Help</button>
+<div class="dsec">View and prices</div>
+<button type="button" id="dLayout" class="vbtn" onclick="toggleLayout()"></button>
+<button type="button" id="dCur" class="vbtn" onclick="toggleCurrency()"></button>
+<div class="dsec">Appearance</div>
+<button type="button" id="dDark" onclick="toggleDark()">Dark mode: Off</button>
+<button type="button" id="logoutBtn" onclick="drawerGo('logout')" style="color:#c00">Log out</button></aside>
+<button type="button" id="burger" onclick="toggleDrawer()" aria-label="Menu"><i></i><i></i><i></i></button>
+<nav class="dock" id="dock">
+  <button id="nHome" onclick="nav('home')"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>Home</button>
+  <button id="nDeals" onclick="nav('deals')"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Deals</button>
+  <button class="big" id="nPlus" onclick="plusTap()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="nLive" onclick="openCart()"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg></span><span id="liveLbl">Cart<b class="dcount" id="dockCount"></b></span></button>
+  <button id="nProf" onclick="profTap()"><span class="ic" id="profIco"></span><span id="profLbl">Live store</span></button>
+</nav>
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeProd()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="api.js?v=20261226a"></script>
+<script src="assets/reviews.js?v=20261225d"></script>
+<script src="assets/app.js?v=20261225d"></script>
+<div id="imgViewer" class="img-viewer hidden" onclick="if(event.target===this)closeImageViewer()">
+  <div id="ivBox" class="iv-box">
+    <button type="button" class="iv-close" onclick="closeImageViewer()" aria-label="Close">&times;</button>
+    <button type="button" id="ivPrev" class="iv-nav iv-prev" onclick="stepImage(-1)" aria-label="Previous photo">&lsaquo;</button>
+    <img id="imgViewerImg" class="iv-img" alt="Product photo">
+    <button type="button" id="ivNext" class="iv-nav iv-next" onclick="stepImage(1)" aria-label="Next photo">&rsaquo;</button>
+    <div id="imgViewerCount" class="iv-count"></div>
+  </div>
+</div>
+</body>
+</html>

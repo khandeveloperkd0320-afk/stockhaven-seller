@@ -1,0 +1,4 @@
+# Keep the settings and connection files private
+<FilesMatch "^(config|db)\.php$">
+    Require all denied
+</FilesMatch>
